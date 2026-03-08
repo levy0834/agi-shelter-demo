@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AGI避难所</title>
+    <style>
+      :root {
+        --bg: #0b1218;
+        --panel: #101b24;
+        --line: #2a3d4d;
+        --text: #d9e4ef;
+        --muted: #8ca0b3;
+        --warn: #ff6a3d;
+        --ok: #8fe3b0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: radial-gradient(circle at top, #162736 0%, var(--bg) 45%, #070d13 100%);
+        color: var(--text);
+      }
+      .shell {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      header h1 { margin: 0; letter-spacing: 1px; }
+      header p { color: var(--muted); margin: 8px 0 12px; }
+      .panel {
+        background: linear-gradient(180deg, rgba(18,30,40,0.94), rgba(11,20,28,0.94));
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .status .grid {
+        margin-top: 8px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .cell {
+        padding: 8px;
+        border: 1px solid #294354;
+        border-radius: 10px;
+        background: rgba(19, 33, 44, 0.8);
+      }
+      .cell span { display: block; color: var(--muted); font-size: 12px; }
+      .cell strong { font-size: 18px; color: var(--ok); }
+      .route { color: #ffb591; margin-top: 4px; }
+      .stage h2, .log h2 { margin: 4px 0 8px; font-size: 18px; }
+      .effects { color: #ffb591; }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .card {
+        text-align: left;
+        border: 1px solid #36566a;
+        background: linear-gradient(180deg, #132430, #0f1d27);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px;
+      }
+      .card h3 { margin: 0 0 6px; }
+      .card p { margin: 0 0 6px; color: var(--muted); }
+      .card small { display: block; color: #ffbf9f; }
+      button {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 10px;
+        background: linear-gradient(180deg, #ff7b4e, #e75e35);
+        color: #fff;
+        font-size: 15px;
+      }
+      button.ghost {
+        background: #213644;
+        border: 1px solid #3d5667;
+      }
+      ul { margin: 0; padding-left: 18px; }
+      li { margin-bottom: 6px; color: var(--muted); }
+      .gameover h2 { color: #ff9f80; }
+      @media (max-width: 640px) {
+        .status .grid { grid-template-columns: repeat(2, 1fr); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="./src/ui/main.js"></script>
+  </body>
+</html>
